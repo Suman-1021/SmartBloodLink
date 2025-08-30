@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { postRequest } from "../api/axios"; 
+import { postRequest } from "../api/axios";
 
 export default function Login({ onLogin }) {
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export default function Login({ onLogin }) {
   return (
     <div className="login-wrapper">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h2>Admin Login</h2>
+        <h2>Login</h2>
         <input
           type="text"
           placeholder="Username"

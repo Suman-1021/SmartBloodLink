@@ -9,13 +9,19 @@ export default function DonationRequests() {
     try {
       const data = await getRequest("/donations");
 
-      // keep only pending or approved
-      const pendingDonations = data.filter((d) => {
+      // ✅ Keep only pending or approved
+      const filtered = data.filter((d) => {
         const status = d.status?.toLowerCase();
         return status === "pending" || status === "approved";
       });
 
-      setDonations(pendingDonations);
+      // ✅ Sort: Pending first, then Approved
+      const sorted = filtered.sort((a, b) => {
+        const order = { pending: 0, approved: 1 };
+        return order[a.status?.toLowerCase()] - order[b.status?.toLowerCase()];
+      });
+
+      setDonations(sorted);
     } catch (error) {
       console.error("Error fetching donations:", error);
     }

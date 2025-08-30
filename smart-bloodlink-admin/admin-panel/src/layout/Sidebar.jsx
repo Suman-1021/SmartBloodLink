@@ -80,7 +80,7 @@ export default function Sidebar() {
       </button>
 
       {/* Sidebar Content */}
-      {!collapsed && <h2>BloodBank Admin</h2>}
+      {!collapsed && <h2>BloodBank</h2>}
 
       <nav>
         {links.map((link) => (

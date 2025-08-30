@@ -38,7 +38,7 @@ export default function Topbar() {
 
   return (
     <div className="topbar">
-      <h1>Smart BloodLink Admin Panel</h1>
+      <h1>Smart BloodLink</h1>
       
         <button className="dark-mode-btn" onClick={toggleDark} title="Toggle Dark Mode">
           {dark ? <Sun /> : <Moon />}
